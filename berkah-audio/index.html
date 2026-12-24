@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./pwa-icon-192.png?v=5" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#10091C" />
+    <meta name="application-name" content="Berkah Audio" />
+    <meta name="description" content="Berkah Audio — studio kreasi musik AI untuk kreator dan YouTuber." />
+    <link rel="manifest" href="./manifest.webmanifest?v=5" />
+    <link rel="apple-touch-icon" href="./pwa-icon-192.png?v=5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Berkah Audio" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <title>Berkah Audio</title>
+    <script src="./anti-inspect.js?v=1"></script>
+    <script src="./brand-migration.js?v=2"></script>
+    <script src="./upload-proxy-config.js?v=16"></script>
+    <script type="module">
+    try {
+      await (window.MUSIC_NM_BRAND_MIGRATION_READY || Promise.resolve());
+      await import("./assets/index-CoverAudioFidelityV11.js?v=29");
+      const helperScripts = ["./language-match.js?v=12", "./title-to-song.js?v=13", "./production-proof.js?v=6"];
+      for (const src of helperScripts) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = src;
+          script.onload = resolve;
+          script.onerror = () => reject(new Error(`Gagal memuat ${src}`));
+          document.body.appendChild(script);
+        });
+      }
+    } catch (error) {
+      console.error("Berkah Audio gagal memuat aplikasi:", error);
+      const root = document.getElementById("root");
+      if (root) root.innerHTML = '<main style="min-height:100vh;padding:32px;background:#10091C;color:#fff;font:16px/1.5 sans-serif"><h2>Berkah Audio gagal dimuat</h2><p>Periksa apakah semua file di folder berkah-audio sudah diunggah lengkap, lalu muat ulang halaman.</p><p style="color:#c9b8d9">Detail: ' + String(error && error.message || error).replace(/[&<>"\']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])) + '</p></main>';
+    }
+  </script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoverAudioFidelityV10.css?v=16" />
+    <link rel="stylesheet" href="./assets/cover-audio-settings-v8.css?v=11" />
+    <link rel="stylesheet" href="./title-to-song.css?v=10" />
+    <link rel="stylesheet" href="./production-proof.css?v=5" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
